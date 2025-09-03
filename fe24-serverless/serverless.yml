@@ -1,0 +1,32 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: zocom
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: fe24-serverless
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  region: eu-north-1
+  iam:
+    role: arn:aws:iam::497180550327:role/fe24-lecture-role # Här referar du till din roll i IAM
+
+build:
+  esbuild:
+    minify: true
+
+package:
+  individually: true
+
+functions:
+  getTodos:
+    handler: functions/getTodos/index.handler
+    events:
+      - httpApi:
+          path: /todos
+          method: get
+  postTodos:
+    handler: functions/postTodos/index.handler
+    events:
+      - httpApi:
+          path: /todos
+          method: post
